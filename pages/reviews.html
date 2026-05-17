@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Client Reviews – What our clients say about TecStryde's web design and development services." />
+    <title>Client Reviews | Tecstryde</title>
+    <link rel="stylesheet" href="../assets/css/global.css" />
+    <link rel="icon" href="../images/logo.jpeg" />
+    <style>
+        .reviews-hero {
+            min-height: 45vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Slider */
+        .testi-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 24px;
+        }
+
+        #testi-track {
+            display: flex;
+            transition: transform 0.55s cubic-bezier(.42, 0, .58, 1);
+        }
+
+        .testi-card {
+            min-width: 100%;
+            padding: 4rem 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+        }
+
+        .testi-stars {
+            color: #f59e0b;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+        }
+
+        .testi-quote {
+            font-size: 1.25rem;
+            font-weight: 500;
+            line-height: 1.7;
+            color: var(--text-primary);
+            font-style: italic;
+        }
+
+        .testi-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testi-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .testi-name {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .testi-role {
+            color: var(--text-secondary);
+            font-size: 0.83rem;
+        }
+
+        .testi-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+        .testi-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1.5px solid var(--border);
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            cursor: none;
+        }
+
+        .testi-btn:hover {
+            border-color: var(--accent-blue);
+            background: rgba(255, 102, 0, 0.1);
+        }
+
+        .testi-dots {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .testi-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 99px;
+            background: var(--border);
+            transition: all 0.3s;
+            cursor: none;
+        }
+
+        .testi-dot.active {
+            width: 24px;
+            background: var(--accent-blue);
+        }
+
+        /* Grid */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .rev-card {
+            padding: 2rem 2rem;
+            position: relative;
+        }
+
+        .rev-card::before {
+            content: '"';
+            position: absolute;
+            top: 1.2rem;
+            right: 1.8rem;
+            font-size: 5rem;
+            line-height: 1;
+            color: rgba(255, 102, 0, 0.08);
+            font-family: Georgia, serif;
+        }
+
+        .rev-stars {
+            color: #f59e0b;
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .rev-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.75;
+            font-style: italic;
+        }
+
+        .rev-author {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .rev-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .rev-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .rev-project {
+            color: var(--accent-blue);
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        /* Overall rating */
+        .rating-hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+            padding: 3rem;
+            border-radius: 24px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            margin-bottom: 4rem;
+        }
+
+        .rating-block {
+            text-align: center;
+        }
+
+        .big-rating {
+            font-size: 5rem;
+            font-weight: 900;
+            background: var(--accent-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+
+        @media(max-width:768px) {
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .rating-hero {
+                flex-direction: column;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="loader">
+        <div class="loader-logo">Tec<span>Stryde</span></div>
+        <div class="loader-bar">
+            <div class="loader-bar-fill"></div>
+        </div>
+    </div>
+
+    <button id="back-top">↑</button>
+    <div id="overlay"></div>
+
+    <nav id="navbar">
+        <a href="../index.html" class="nav-logo"><img src="../images/logo.jpeg" alt="Tecstryde" />Tec<span>Stryde</span></a>
+        <div class="nav-links">
+            <a href="../index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a>
+            <a href="works.html">Works</a><a href="reviews.html" class="active">Reviews</a><a href="pricing.html">Pricing</a>
+            <a href="blog.html">Blog</a><a href="contact.html" class="nav-cta">Contact Us</a>
+        </div>
+        <div class="nav-hamburger"><span></span><span></span><span></span></div>
+    </nav>
+    <nav id="mobile-nav">
+        <a href="../index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a>
+        <a href="works.html">Works</a><a href="reviews.html">Reviews</a><a href="pricing.html">Pricing</a>
+        <a href="blog.html">Blog</a><a href="contact.html">Contact Us</a>
+    </nav>
+
+    <section class="reviews-hero">
+        <div class="glow-orb orb-cyan"
+            style="width:350px;height:350px;top:-10%;right:10%;opacity:0.12;position:absolute;"></div>
+        <div class="section-tag reveal">Testimonials</div>
+        <h1 class="section-title reveal" style="font-size:clamp(2.5rem,5vw,4rem);max-width:680px;margin-top:0.5rem;">
+            What Our Clients<br /><span>Say About Us</span></h1>
+        <p class="section-sub reveal">We don't just build websites — we build relationships. Here's what the people
+            we've worked with have to say.</p>
+    </section>
+
+    <section>
+        <!-- Overall rating bar -->
+        <div class="rating-hero reveal">
+            <div class="rating-block">
+                <div class="big-rating">4.9</div>
+                <div style="color:#f59e0b;font-size:1.5rem;margin:0.3rem 0;">★★★★★</div>
+                <div style="color:var(--text-secondary);font-size:0.85rem;">Average Rating</div>
+            </div>
+            <div style="width:1px;height:80px;background:var(--border);"></div>
+            <div class="rating-block">
+                <div
+                    style="font-size:3rem;font-weight:900;background:var(--accent-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
+                    40+</div>
+                <div style="color:var(--text-secondary);font-size:0.85rem;margin-top:0.3rem;">Happy Clients</div>
+            </div>
+            <div style="width:1px;height:80px;background:var(--border);"></div>
+            <div class="rating-block">
+                <div
+                    style="font-size:3rem;font-weight:900;background:var(--accent-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
+                    98%</div>
+                <div style="color:var(--text-secondary);font-size:0.85rem;margin-top:0.3rem;">Satisfaction Rate</div>
+            </div>
+            <div style="width:1px;height:80px;background:var(--border);"></div>
+            <div class="rating-block">
+                <div
+                    style="font-size:3rem;font-weight:900;background:var(--accent-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
+                    100%</div>
+                <div style="color:var(--text-secondary);font-size:0.85rem;margin-top:0.3rem;">Would Recommend</div>
+            </div>
+        </div>
+
+
+
+    <div class="cta-section reveal">
+        <h2>Join Our Growing List of <span
+                style="background:var(--accent-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Happy
+                Clients</span></h2>
+        <p>Let's create something amazing together. Your success story starts with a single conversation.</p>
+        <a href="contact.html" class="btn btn-primary">Get Started Today →</a>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="nav-logo" style="font-size:1.6rem;">Tec<span>Stryde</span></div>
+                <p>Building websites that perform, convert, and grow your business.</p>
+                <div class="footer-socials"><a href="#">X</a><a href="#">Ig</a><a href="#">In</a><a href="#">Gh</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="works.html">Our Work</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="services.html">Web Design</a></li>
+                    <li><a href="services.html">Development</a></li>
+                    <li><a href="services.html">E-Commerce</a></li>
+                    <li><a href="services.html">SEO</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="contact.html">Get in Touch</a></li>
+                    <li><a href="reviews.html">Testimonials</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom"><span>© 2025 <span>TecStryde</span>. All rights reserved.</span></div>
+    </footer>
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

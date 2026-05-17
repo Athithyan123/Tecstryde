@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="About TecStryde – Our story, mission, and the team behind your digital success." />
+    <title>About Us | Tecstryde</title>
+    <link rel="stylesheet" href="../assets/css/global.css" />
+    <link rel="icon" href="../images/logo.jpeg" />
+    <style>
+        .about-hero {
+            min-height: 55vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-story {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-visual {
+            position: relative;
+        }
+
+        .about-img-stack {
+            position: relative;
+            height: 480px;
+        }
+
+        .about-img-card {
+            position: absolute;
+            width: 75%;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .about-img-card.main {
+            top: 0;
+            left: 0;
+            z-index: 2;
+        }
+
+        .about-img-card.second {
+            bottom: 0;
+            right: 0;
+            z-index: 1;
+            width: 65%;
+        }
+
+        .about-badge-float {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) translateX(60px);
+            z-index: 3;
+            background: var(--glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            min-width: 130px;
+        }
+
+        .abt-val {
+            display: flex;
+            gap: 1.5rem;
+            flex-direction: column;
+            margin-top: 2rem;
+        }
+
+        .abt-val-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .abt-val-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(255, 102, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .tl-item {
+            position: relative;
+            padding-bottom: 2.5rem;
+        }
+
+        .tl-dot {
+            position: absolute;
+            left: -2.45rem;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            border: 3px solid var(--bg-primary);
+        }
+
+        .tl-year {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .tl-title {
+            font-weight: 700;
+            font-size: 1rem;
+            margin: 0.3rem 0;
+        }
+
+        .tl-desc {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .team-card {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .team-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+        }
+
+        .team-name {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .team-role {
+            color: var(--accent-blue);
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-top: 0.2rem;
+        }
+
+        .team-bio {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-top: 0.7rem;
+            line-height: 1.6;
+        }
+
+        @media(max-width:1024px) {
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-story {
+                grid-template-columns: 1fr;
+            }
+
+            .about-img-stack {
+                height: 300px;
+            }
+        }
+
+        @media(max-width:768px) {
+            .team-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="loader">
+        <div class="loader-logo">Tec<span>Stryde</span></div>
+        <div class="loader-bar">
+            <div class="loader-bar-fill"></div>
+        </div>
+    </div>
+
+    <button id="back-top">↑</button>
+    <div id="overlay"></div>
+
+    <nav id="navbar">
+        <a href="../index.html" class="nav-logo"><img src="../images/logo.jpeg" alt="Tecstryde" />Tec<span>Stryde</span></a>
+        <div class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="about.html" class="active">About</a>
+            <a href="services.html">Services</a>
+            <a href="works.html">Works</a>
+            <a href="reviews.html">Reviews</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html" class="nav-cta">Contact Us</a>
+        </div>
+        <div class="nav-hamburger"><span></span><span></span><span></span></div>
+    </nav>
+    <nav id="mobile-nav">
+        <a href="../index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a>
+        <a href="works.html">Works</a><a href="reviews.html">Reviews</a><a href="pricing.html">Pricing</a>
+        <a href="blog.html">Blog</a><a href="contact.html">Contact Us</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="about-hero">
+        <div class="glow-orb orb-blue"
+            style="width:400px;height:400px;top:-10%;left:-5%;opacity:0.15;position:absolute;"></div>
+        <div class="glow-orb orb-purple"
+            style="width:300px;height:300px;bottom:-5%;right:5%;opacity:0.12;position:absolute;"></div>
+        <div class="section-tag reveal">Our Story</div>
+        <h1 class="section-title reveal" style="font-size:clamp(2.5rem,5vw,4rem);max-width:700px;margin-top:0.5rem;">
+            We Don't Just Build Websites.<br /><span>We Build Brands.</span>
+        </h1>
+        <p class="section-sub reveal" style="margin-top:1rem;">TecStryde was born from a simple belief: every business —
+            regardless of size — deserves a website that truly reflects its potential and drives measurable growth.</p>
+    </section>
+
+    <!-- STORY -->
+    <section>
+        <div class="about-story">
+            <div class="about-visual reveal-left">
+                <div class="about-img-stack">
+                    <div class="about-img-card main glass-card"
+                        style="height:300px;background:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80') center/cover no-repeat;"></div>
+                    <div class="about-img-card second glass-card"
+                        style="height:220px;background:url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80') center/cover no-repeat;"></div>
+                    <div class="about-badge-float">
+                        <div
+                            style="font-size:1.8rem;font-weight:900;background:var(--accent-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
+                            3+</div>
+                        <div style="font-size:0.75rem;color:var(--text-secondary);">Years of<br />Excellence</div>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal-right">
+                <div class="section-tag">Who We Are</div>
+                <h2 class="section-title" style="font-size:clamp(1.8rem,3vw,2.5rem);">A Team of
+                    Passionate<br /><span>Digital Builders</span></h2>
+                <p style="color:var(--text-secondary);margin-top:1rem;line-height:1.8;">At TecStryde, we're a tight-knit
+                    team of designers, developers, and growth strategists who live and breathe the web. We've helped
+                    businesses from startups to established brands transform their online presence into a powerful
+                    growth engine.</p>
+                <p style="color:var(--text-secondary);margin-top:1rem;line-height:1.8;">We believe in transparency,
+                    craftsmanship, and building long-term relationships. Every project we take on gets our full
+                    attention, creativity, and commitment to excellence.</p>
+                <div class="abt-val">
+                    <div class="abt-val-item">
+                        <div class="abt-val-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-blue)"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg></div>
+                        <div><strong>Results-First Mindset</strong><br /><span
+                                style="color:var(--text-secondary);font-size:0.88rem;">We measure success by your growth
+                                metrics, not just aesthetics.</span></div>
+                    </div>
+                    <div class="abt-val-item">
+                        <div class="abt-val-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-blue)"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
+                        <div><strong>Speed & Performance</strong><br /><span
+                                style="color:var(--text-secondary);font-size:0.88rem;">Every website we build loads fast
+                                and scores high on Core Web Vitals.</span></div>
+                    </div>
+                    <div class="abt-val-item">
+                        <div class="abt-val-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-blue)"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div>
+                        <div><strong>True Partnership</strong><br /><span
+                                style="color:var(--text-secondary);font-size:0.88rem;">We become your long-term digital
+                                partner, not just a one-time vendor.</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section style="background:var(--bg-secondary);">
+        <div class="section-header center reveal">
+            <div class="section-tag">Our Journey</div>
+            <h2 class="section-title">From Idea to <span>Industry Leader</span></h2>
+        </div>
+        <div style="max-width:600px;margin:0 auto;">
+            <div class="timeline">
+                <div class="tl-item reveal">
+                    <div class="tl-dot"></div>
+                    <div class="tl-year">2022</div>
+                    <div class="tl-title">TecStryde Founded</div>
+                    <div class="tl-desc">Started with a single mission: make world-class websites accessible to every
+                        business.</div>
+                </div>
+                <div class="tl-item reveal">
+                    <div class="tl-dot"></div>
+                    <div class="tl-year">2023</div>
+                    <div class="tl-title">First 20 Clients</div>
+                    <div class="tl-desc">Delivered stunning real estate platforms, gym sites, and portfolios. 100%
+                        client retention.</div>
+                </div>
+                <div class="tl-item reveal">
+                    <div class="tl-dot"></div>
+                    <div class="tl-year">2024</div>
+                    <div class="tl-title">3D & Animation Expertise</div>
+                    <div class="tl-desc">Pioneered immersive parallax and Three.js experiences for premium brand
+                        clients.</div>
+                </div>
+                <div class="tl-item reveal">
+                    <div class="tl-dot"></div>
+                    <div class="tl-year">2025</div>
+                    <div class="tl-title">50+ Projects & Growing</div>
+                    <div class="tl-desc">Proudly serving clients across industries, with a 98% satisfaction rate and
+                        counting.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- CTA -->
+    <div class="cta-section reveal">
+        <h2>Want to Work <span
+                style="background:var(--accent-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">With
+                Us?</span></h2>
+        <p>We'd love to hear about your project and see how TecStryde can help you grow.</p>
+        <a href="contact.html" class="btn btn-primary">Start a Conversation →</a>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="nav-logo" style="font-size:1.6rem;">Tec<span>Stryde</span></div>
+                <p>Building websites that perform, convert, and grow your business.</p>
+                <div class="footer-socials"><a href="#">X</a><a href="#">Ig</a><a href="#">In</a><a href="#">Gh</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="works.html">Our Work</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="services.html">Web Design</a></li>
+                    <li><a href="services.html">Development</a></li>
+                    <li><a href="services.html">E-Commerce</a></li>
+                    <li><a href="services.html">SEO</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="contact.html">Get in Touch</a></li>
+                    <li><a href="reviews.html">Testimonials</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom"><span>© 2025 <span>TecStryde</span>. All rights reserved.</span></div>
+    </footer>
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

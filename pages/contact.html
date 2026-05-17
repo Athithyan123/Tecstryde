@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Contact TecStryde – Start your web project today. Get a free quote and consultation." />
+    <title>Contact Us | Tecstryde</title>
+    <link rel="stylesheet" href="../assets/css/global.css" />
+    <link rel="icon" href="../images/logo.jpeg" />
+    <style>
+        .contact-hero {
+            min-height: 45vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info {}
+
+        .contact-info h2 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: rgba(255, 102, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item h4 {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-item p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* Form */
+        .contact-form {
+            padding: 3rem;
+            border-radius: 24px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 13px 16px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.12);
+        }
+
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .form-group select option {
+            background: var(--bg-secondary);
+        }
+
+        .form-submit {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .success-msg {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            color: var(--accent-blue);
+            font-weight: 700;
+        }
+
+        /* Map placeholder */
+        .map-embed {
+            height: 260px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 2.5rem;
+            background: linear-gradient(135deg, rgba(255, 102, 0, 0.08), rgba(17, 17, 17, 0.05));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        /* Social bar */
+        .social-bar {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 10px 18px;
+            border-radius: 99px;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 0.83rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            border-color: var(--accent-blue);
+            color: var(--text-primary);
+            background: rgba(255, 102, 0, 0.08);
+        }
+
+        @media(max-width:1024px) {
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="loader">
+        <div class="loader-logo">Tec<span>Stryde</span></div>
+        <div class="loader-bar">
+            <div class="loader-bar-fill"></div>
+        </div>
+    </div>
+
+    <button id="back-top">↑</button>
+    <div id="overlay"></div>
+
+    <nav id="navbar">
+        <a href="../index.html" class="nav-logo"><img src="../images/logo.jpeg" alt="Tecstryde" />Tec<span>Stryde</span></a>
+        <div class="nav-links">
+            <a href="../index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a>
+            <a href="works.html">Works</a><a href="reviews.html">Reviews</a><a href="pricing.html">Pricing</a>
+            <a href="blog.html">Blog</a><a href="contact.html" class="nav-cta active"
+                style="-webkit-text-fill-color:#fff;">Contact Us</a>
+        </div>
+        <div class="nav-hamburger"><span></span><span></span><span></span></div>
+    </nav>
+    <nav id="mobile-nav">
+        <a href="../index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a>
+        <a href="works.html">Works</a><a href="reviews.html">Reviews</a><a href="pricing.html">Pricing</a>
+        <a href="blog.html">Blog</a><a href="contact.html">Contact Us</a>
+    </nav>
+
+    <section class="contact-hero">
+        <div class="glow-orb orb-blue"
+            style="width:400px;height:400px;top:-10%;left:-5%;opacity:0.13;position:absolute;"></div>
+        <div class="glow-orb orb-purple"
+            style="width:300px;height:300px;bottom:-5%;right:5%;opacity:0.10;position:absolute;"></div>
+        <div class="section-tag reveal">Let's Talk</div>
+        <h1 class="section-title reveal" style="font-size:clamp(2.5rem,5vw,4rem);max-width:680px;margin-top:0.5rem;">
+            Your Next Big Website<br />Starts <span>Right Here</span></h1>
+        <p class="section-sub reveal">Tell us about your project and we'll get back to you within 24 hours with a free
+            consultation and custom quote.</p>
+    </section>
+
+    <section>
+        <div class="contact-layout">
+            <!-- Info side -->
+            <div class="contact-info reveal-left">
+                <h2>Get in Touch with <span
+                        style="background:var(--accent-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">TecStryde</span>
+                </h2>
+                <p>Whether you have a detailed brief or just a rough idea, we'd love to hear from you. Our team gets
+                    back to every inquiry within 24 hours.</p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></div>
+                        <div>
+                            <h4>Email Us</h4>
+                            <p>techstryde@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></div>
+                        <div>
+                            <h4>Call / WhatsApp</h4>
+                            <p>+91 6369690436</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
+                        <div>
+                            <h4>Working Hours</h4>
+                            <p>Mon – Sat: 9:00 AM – 7:00 PM IST</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>
+                        <div>
+                            <h4>Location</h4>
+                            <p>India (Serving clients worldwide)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="social-bar">
+                    <a href="#" class="social-link">X (Twitter)</a>
+                    <a href="#" class="social-link">Instagram</a>
+                    <a href="#" class="social-link">LinkedIn</a>
+                </div>
+                <div class="map-embed" style="background: linear-gradient(rgba(15, 23, 42, 0.4), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80') center/cover no-repeat;">
+                    <span style="color:#ffffff;font-size:1.1rem;font-weight:700;letter-spacing:1px;text-align:center;padding:0 20px;">Serving clients across India & worldwide</span>
+                </div>
+            </div>
+
+            <!-- WhatsApp CTA side -->
+            <div class="glass-card contact-form reveal-right" style="display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+                <h3 style="font-size:1.8rem;font-weight:800;margin-bottom:1rem;">Direct Contact</h3>
+                <p style="color:var(--text-secondary);font-size:0.95rem;margin-bottom:2.5rem;">Skip the forms. Click the button below to instantly message us on WhatsApp and get a quote within minutes.</p>
+                
+                <a href="https://wa.me/916369690436" target="_blank" class="btn btn-primary" style="font-size:1.1rem; padding: 18px 40px; background:#25D366; border:none; box-shadow: 0 4px 15px rgba(37,211,102,0.3);">
+                    Message on WhatsApp →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ MINI -->
+    <section style="background:var(--bg-secondary);">
+        <div class="section-header center reveal">
+            <div class="section-tag">Quick Answers</div>
+            <h2 class="section-title">Before You <span>Reach Out</span></h2>
+        </div>
+        <div class="grid-3" data-stagger>
+            <div class="glass-card" style="padding:2rem;" data-tilt>
+                <div style="font-size:1.8rem;margin-bottom:0.8rem;"></div>
+                <h4 style="font-weight:700;margin-bottom:0.5rem;">How fast do you reply?</h4>
+                <p style="color:var(--text-secondary);font-size:0.86rem;">We respond to all inquiries within 24 hours on
+                    business days. Usually much faster!</p>
+            </div>
+            <div class="glass-card" style="padding:2rem;" data-tilt>
+                <div style="font-size:1.8rem;margin-bottom:0.8rem;"></div>
+                <h4 style="font-weight:700;margin-bottom:0.5rem;">Do you work internationally?</h4>
+                <p style="color:var(--text-secondary);font-size:0.86rem;">Absolutely! We've worked with clients across
+                    India, the Middle East, UK, and more.</p>
+            </div>
+            <div class="glass-card" style="padding:2rem;" data-tilt>
+                <div style="font-size:1.8rem;margin-bottom:0.8rem;"></div>
+                <h4 style="font-weight:700;margin-bottom:0.5rem;">Is the consultation free?</h4>
+                <p style="color:var(--text-secondary);font-size:0.86rem;">Yes! Your initial consultation and project
+                    quote are completely free. No commitment.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="nav-logo" style="font-size:1.6rem;">Tec<span>Stryde</span></div>
+                <p>Building websites that perform, convert, and grow your business.</p>
+                <div class="footer-socials"><a href="#">X</a><a href="#">Ig</a><a href="#">In</a><a href="#">Gh</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="works.html">Our Work</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="services.html">Web Design</a></li>
+                    <li><a href="services.html">Development</a></li>
+                    <li><a href="services.html">E-Commerce</a></li>
+                    <li><a href="services.html">SEO</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="contact.html">Get in Touch</a></li>
+                    <li><a href="reviews.html">Testimonials</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom"><span>© 2025 <span>TecStryde</span>. All rights reserved.</span></div>
+    </footer>
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

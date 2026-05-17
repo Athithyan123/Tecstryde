@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="TecStryde Blog – Web design insights, SEO tips, and digital growth strategies." />
+    <title>Blog | Tecstryde</title>
+    <link rel="stylesheet" href="../assets/css/global.css" />
+    <link rel="icon" href="../images/logo.jpeg" />
+    <style>
+        .blog-hero {
+            min-height: 45vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .blog-main {}
+
+        .featured-post {
+            border-radius: 24px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .featured-thumb {
+            height: 280px;
+            background: linear-gradient(135deg, #0f1e4a 0%, #1a3060 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            position: relative;
+        }
+
+        .featured-thumb .post-badge {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            padding: 5px 14px;
+            border-radius: 99px;
+            background: var(--accent-blue);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .featured-body {
+            padding: 2rem;
+        }
+
+        .post-meta {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .post-date {
+            color: var(--text-muted);
+            font-size: 0.78rem;
+        }
+
+        .post-read {
+            color: var(--accent-blue);
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .featured-body h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 0.6rem;
+        }
+
+        .featured-body p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .read-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-top: 1.2rem;
+            transition: gap 0.3s;
+        }
+
+        .read-btn:hover {
+            gap: 10px;
+        }
+
+        .post-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .post-item {
+            display: flex;
+            gap: 1.2rem;
+            padding: 1.2rem;
+            border-radius: 16px;
+            transition: background 0.3s;
+        }
+
+        .post-item:hover {
+            background: var(--glass);
+        }
+
+        .post-thumb-sm {
+            width: 72px;
+            height: 72px;
+            border-radius: 12px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .post-item h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 0.3rem;
+        }
+
+        .post-item .post-date {
+            display: block;
+            margin-top: 0.2rem;
+        }
+
+        /* Sidebar */
+        .sidebar-widget {
+            padding: 1.8rem;
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-widget h4 {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 1.2rem;
+        }
+
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .newsletter-input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        .newsletter-input:focus {
+            border-color: var(--accent-blue);
+        }
+
+        @media(max-width:1024px) {
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="loader">
+        <div class="loader-logo">Tec<span>Stryde</span></div>
+        <div class="loader-bar">
+            <div class="loader-bar-fill"></div>
+        </div>
+    </div>
+
+    <button id="back-top">↑</button>
+    <div id="overlay"></div>
+
+    <nav id="navbar">
+        <a href="../index.html" class="nav-logo"><img src="../images/logo.jpeg" alt="Tecstryde" />Tec<span>Stryde</span></a>
+        <div class="nav-links">
+            <a href="../index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a>
+            <a href="works.html">Works</a><a href="reviews.html">Reviews</a><a href="pricing.html">Pricing</a>
+            <a href="blog.html" class="active">Blog</a><a href="contact.html" class="nav-cta">Contact Us</a>
+        </div>
+        <div class="nav-hamburger"><span></span><span></span><span></span></div>
+    </nav>
+    <nav id="mobile-nav">
+        <a href="../index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a>
+        <a href="works.html">Works</a><a href="reviews.html">Reviews</a><a href="pricing.html">Pricing</a>
+        <a href="blog.html">Blog</a><a href="contact.html">Contact Us</a>
+    </nav>
+
+    <section class="blog-hero">
+        <div class="glow-orb orb-purple"
+            style="width:350px;height:350px;top:-10%;right:5%;opacity:0.12;position:absolute;"></div>
+        <div class="section-tag reveal">Insights & Tips</div>
+        <h1 class="section-title reveal" style="font-size:clamp(2.5rem,5vw,4rem);max-width:680px;margin-top:0.5rem;">Web
+            Design Insights<br />for <span>Growing Businesses</span></h1>
+        <p class="section-sub reveal">Stay ahead with actionable tips on web design, SEO, and digital growth strategies
+            from the TecStryde team.</p>
+    </section>
+
+    <section>
+        <div class="blog-grid">
+            <div class="blog-main">
+                <!-- Featured post -->
+                <div class="glass-card featured-post reveal">
+                    <div class="featured-thumb" style="background: linear-gradient(rgba(15, 30, 74, 0.4), rgba(26, 48, 96, 0.8)), url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;">
+                        <span class="post-badge">Featured</span>
+                    </div>
+                    <div class="featured-body">
+                        <div class="post-meta"><span class="post-date">February 20, 2025</span><span
+                                class="post-read">5 min read</span><span class="chip"
+                                style="font-size:0.72rem;">Design</span></div>
+                        <h2>Why Your Business Website Is Losing You Customers (And How To Fix It)</h2>
+                        <p>In today's digital-first world, your website is your #1 salesperson. If it's slow, outdated,
+                            or hard to navigate — you're actively pushing potential customers to your competitors.
+                            Here's what you're doing wrong and how to fix it fast.</p>
+                        <a href="#" class="read-btn">Read Article →</a>
+                    </div>
+                </div>
+
+                <!-- Post list -->
+                <div class="post-list" data-stagger>
+                    <div class="glass-card post-item">
+                        <div class="post-thumb-sm" style="background: url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=150&q=80') center/cover no-repeat;"></div>
+                        <div>
+                            <div class="post-meta"><span class="chip" style="font-size:0.7rem;">SEO</span><span
+                                    class="post-date">Jan 15, 2025</span></div>
+                            <h4>5 SEO Mistakes That Are Killing Your Website Rankings</h4>
+                            <a href="#" class="read-btn" style="font-size:0.8rem;">Read More →</a>
+                        </div>
+                    </div>
+                    <div class="glass-card post-item">
+                        <div class="post-thumb-sm" style="background: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=150&q=80') center/cover no-repeat;"></div>
+                        <div>
+                            <div class="post-meta"><span class="chip" style="font-size:0.7rem;">Performance</span><span
+                                    class="post-date">Jan 8, 2025</span></div>
+                            <h4>How Page Speed Affects Your Google Rankings and Conversions</h4>
+                            <a href="#" class="read-btn" style="font-size:0.8rem;">Read More →</a>
+                        </div>
+                    </div>
+                    <div class="glass-card post-item">
+                        <div class="post-thumb-sm" style="background: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=150&q=80') center/cover no-repeat;"></div>
+                        <div>
+                            <div class="post-meta"><span class="chip" style="font-size:0.7rem;">Animation</span><span
+                                    class="post-date">Dec 28, 2024</span></div>
+                            <h4>The Psychology of Web Animations: How Motion Drives Conversions</h4>
+                            <a href="#" class="read-btn" style="font-size:0.8rem;">Read More →</a>
+                        </div>
+                    </div>
+                    <div class="glass-card post-item">
+                        <div class="post-thumb-sm" style="background: url('https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=150&q=80') center/cover no-repeat;"></div>
+                        <div>
+                            <div class="post-meta"><span class="chip" style="font-size:0.7rem;">Design</span><span
+                                    class="post-date">Dec 15, 2024</span></div>
+                            <h4>Mobile-First Design: Why 60% of Your Traffic Needs You to Prioritize It</h4>
+                            <a href="#" class="read-btn" style="font-size:0.8rem;">Read More →</a>
+                        </div>
+                    </div>
+                    <div class="glass-card post-item">
+                        <div class="post-thumb-sm" style="background: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=150&q=80') center/cover no-repeat;"></div>
+                        <div>
+                            <div class="post-meta"><span class="chip" style="font-size:0.7rem;">Real Estate</span><span
+                                    class="post-date">Dec 5, 2024</span></div>
+                            <h4>Real Estate Websites That Convert: 7 Must-Have Features for 2025</h4>
+                            <a href="#" class="read-btn" style="font-size:0.8rem;">Read More →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="reveal-right">
+                <div class="glass-card sidebar-widget">
+                    <h4>Newsletter</h4>
+                    <p style="color:var(--text-secondary);font-size:0.85rem;margin-bottom:1rem;">Get weekly tips on web
+                        design, SEO, and digital growth delivered to your inbox.</p>
+                    <input class="newsletter-input" type="email" placeholder="Your email address" />
+                    <button class="btn btn-primary"
+                        style="width:100%;justify-content:center;font-size:0.85rem;padding:12px;">Subscribe →</button>
+                </div>
+                <div class="glass-card sidebar-widget">
+                    <h4>Topics</h4>
+                    <div class="tag-cloud">
+                        <span class="chip" style="cursor:default;">Web Design</span>
+                        <span class="chip" style="cursor:default;">SEO</span>
+                        <span class="chip" style="cursor:default;">Performance</span>
+                        <span class="chip" style="cursor:default;">E-Commerce</span>
+                        <span class="chip" style="cursor:default;">Animation</span>
+                        <span class="chip" style="cursor:default;">Mobile</span>
+                        <span class="chip" style="cursor:default;">Real Estate</span>
+                        <span class="chip" style="cursor:default;">Branding</span>
+                    </div>
+                </div>
+                <div class="glass-card sidebar-widget" style="text-align:center;">
+                    <div style="font-size:2.5rem;margin-bottom:1rem;"></div>
+                    <h4
+                        style="font-size:0.95rem;text-transform:none;letter-spacing:0;color:var(--text-primary);margin-bottom:0.5rem;">
+                        Ready to grow online?</h4>
+                    <p style="color:var(--text-secondary);font-size:0.83rem;margin-bottom:1rem;">Let's build your dream
+                        website today.</p>
+                    <a href="contact.html" class="btn btn-primary"
+                        style="font-size:0.82rem;padding:10px 20px;justify-content:center;width:100%;">Get a Free
+                        Quote</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="nav-logo" style="font-size:1.6rem;">Tec<span>Stryde</span></div>
+                <p>Building websites that perform, convert, and grow your business.</p>
+                <div class="footer-socials"><a href="#">X</a><a href="#">Ig</a><a href="#">In</a><a href="#">Gh</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="works.html">Our Work</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="services.html">Web Design</a></li>
+                    <li><a href="services.html">Development</a></li>
+                    <li><a href="services.html">E-Commerce</a></li>
+                    <li><a href="services.html">SEO</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="contact.html">Get in Touch</a></li>
+                    <li><a href="reviews.html">Testimonials</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom"><span>© 2025 <span>TecStryde</span>. All rights reserved.</span></div>
+    </footer>
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

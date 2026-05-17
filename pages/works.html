@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="TecStryde Works – Our portfolio of real estate, gym, photography, and cafe websites." />
+    <title>Works | Tecstryde</title>
+    <link rel="stylesheet" href="../assets/css/global.css" />
+    <link rel="icon" href="../images/logo.jpeg" />
+    <style>
+        .works-hero {
+            min-height: 45vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            padding: 9px 22px;
+            border-radius: 99px;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: transparent;
+            transition: all 0.3s;
+            cursor: none;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent-grad);
+            border-color: transparent;
+            color: #fff;
+        }
+
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .work-item {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            cursor: none;
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+
+        .work-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .work-thumb-box {
+            height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .work-thumb-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .work-item:hover .work-thumb-img {
+            transform: scale(1.06);
+        }
+
+        .work-info {
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+        }
+
+        .work-info h3 {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .work-info p {
+            color: var(--text-secondary);
+            font-size: 0.83rem;
+        }
+
+        .work-info .work-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+
+        .work-link {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: gap 0.3s;
+        }
+
+        .work-item:hover .work-link {
+            gap: 8px;
+        }
+
+        .work-year {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .featured-work {
+            grid-column: span 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .featured-work .work-thumb-box {
+            height: 100%;
+            min-height: 280px;
+        }
+
+        @media(max-width:1024px) {
+            .works-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .featured-work {
+                grid-column: span 1;
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width:768px) {
+            .works-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="loader">
+        <div class="loader-logo">Tec<span>Stryde</span></div>
+        <div class="loader-bar">
+            <div class="loader-bar-fill"></div>
+        </div>
+    </div>
+
+    <button id="back-top">↑</button>
+    <div id="overlay"></div>
+
+    <nav id="navbar">
+        <a href="../index.html" class="nav-logo"><img src="../images/logo.jpeg" alt="Tecstryde" />Tec<span>Stryde</span></a>
+        <div class="nav-links">
+            <a href="../index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a>
+            <a href="works.html" class="active">Works</a><a href="reviews.html">Reviews</a><a href="pricing.html">Pricing</a>
+            <a href="blog.html">Blog</a><a href="contact.html" class="nav-cta">Contact Us</a>
+        </div>
+        <div class="nav-hamburger"><span></span><span></span><span></span></div>
+    </nav>
+    <nav id="mobile-nav">
+        <a href="../index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a>
+        <a href="works.html">Works</a><a href="reviews.html">Reviews</a><a href="pricing.html">Pricing</a>
+        <a href="blog.html">Blog</a><a href="contact.html">Contact Us</a>
+    </nav>
+
+    <section class="works-hero">
+        <div class="glow-orb orb-purple"
+            style="width:400px;height:400px;top:-20%;left:5%;opacity:0.13;position:absolute;"></div>
+        <div class="section-tag reveal">Portfolio</div>
+        <h1 class="section-title reveal" style="font-size:clamp(2.5rem,5vw,4rem);max-width:680px;margin-top:0.5rem;">
+            Projects That<br /><span>Speak Louder Than Words</span></h1>
+        <p class="section-sub reveal">Real websites. Real clients. Real results. Explore our work across real estate,
+            fitness, photography, restaurant, and more.</p>
+    </section>
+
+    <section>
+        <!-- Filter tabs using JS tab system -->
+        <div class="filter-tabs">
+            <button class="filter-btn active" data-tab="works-grid" data-cat="all">All Work</button>
+            <button class="filter-btn" data-tab="works-grid" data-cat="real-estate">Real Estate</button>
+            <button class="filter-btn" data-tab="works-grid" data-cat="fitness">Fitness</button>
+            <button class="filter-btn" data-tab="works-grid" data-cat="portfolio">Portfolio</button>
+            <button class="filter-btn" data-tab="works-grid" data-cat="restaurant">Restaurant</button>
+        </div>
+
+        <div class="works-grid" id="works-grid" data-tab-group="works-grid" data-stagger>
+
+            <!-- Real Estate -->
+            <div class="work-item glass-card" data-tilt data-cat="real-estate">
+                <div class="work-thumb-box">
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Real Estate Platform" class="work-thumb-img">
+                </div>
+                <div class="work-info">
+                    <h3>Premium Real Estate Platform</h3>
+                    <p>A full-featured property listing website with search, filters, and lead capture — built for
+                        modern realtors.</p>
+                    <div class="work-meta">
+                        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;"><span class="chip">Real Estate</span><span
+                                class="chip">Landing Page</span></div>
+                        <div style="text-align:right;">
+                            <div class="work-year">2024</div><a href="https://real-estate-h7rl.vercel.app"
+                                target="_blank" class="work-link">Live Site ↗</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gym -->
+            <div class="work-item glass-card" data-tilt data-cat="fitness">
+                <div class="work-thumb-box">
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gym Fitness Website" class="work-thumb-img">
+                </div>
+                <div class="work-info">
+                    <h3>Gym & Fitness Website</h3>
+                    <p>An energetic, high-impact fitness website with membership plans, class schedules, and trainer
+                        profiles.</p>
+                    <div class="work-meta">
+                        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;"><span class="chip">Fitness</span><span
+                                class="chip">Landing Page</span></div>
+                        <div style="text-align:right;">
+                            <div class="work-year">2024</div><a href="https://athithyan123.github.io/Gym/"
+                                target="_blank" class="work-link">Live Site ↗</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Photography -->
+            <div class="work-item glass-card" data-tilt data-cat="portfolio">
+                <div class="work-thumb-box">
+                    <img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Photography Portfolio" class="work-thumb-img">
+                </div>
+                <div class="work-info">
+                    <h3>Photography Portfolio</h3>
+                    <p>A visually stunning photography portfolio with full-screen galleries, smooth transitions, and
+                        contact integration.</p>
+                    <div class="work-meta">
+                        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;"><span class="chip">Portfolio</span><span
+                                class="chip">Gallery</span></div>
+                        <div style="text-align:right;">
+                            <div class="work-year">2024</div><a href="https://photo-isoy.vercel.app/" target="_blank"
+                                class="work-link">Live Site ↗</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cafe -->
+            <div class="work-item glass-card" data-tilt data-cat="restaurant">
+                <div class="work-thumb-box">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Le Cafe Bonjour" class="work-thumb-img">
+                </div>
+                <div class="work-info">
+                    <h3>Le Cafe Bonjour</h3>
+                    <p>An immersive, parallax-driven restaurant website capturing Parisian charm with stunning 3D
+                        animations.</p>
+                    <div class="work-meta">
+                        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;"><span class="chip">Restaurant</span><span
+                                class="chip">3D Animations</span></div>
+                        <div style="text-align:right;">
+                            <div class="work-year">2024</div><a href="https://cafe-steel.vercel.app" target="_blank"
+                                class="work-link">Live Site ↗</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Placeholder Project 5 -->
+            <div class="work-item glass-card" data-cat="portfolio">
+                <div class="work-thumb-box">
+                    <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="E-Commerce Store" class="work-thumb-img">
+                </div>
+                <div class="work-info">
+                    <h3>E-Commerce Store</h3>
+                    <p>A modern product store with cart, wishlist, and smooth checkout flow for a premium retail brand.
+                    </p>
+                    <div class="work-meta">
+                        <div style="display:flex;gap:0.5rem;"><span class="chip">E-Commerce</span></div>
+                        <div>
+                            <div class="work-year"></div><span
+                                style="color:var(--text-muted);font-size:0.75rem;font-weight:600;">Coming Soon</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA CARD -->
+            <div class="work-item"
+                style="border:1.5px dashed var(--border-accent);background:linear-gradient(135deg,rgba(255,102,0,0.05),rgba(17,17,17,0.05));display:flex;align-items:center;justify-content:center;"
+                data-cat="all">
+                <div style="text-align:center;padding:2rem;">
+                    <div style="font-size:3rem;margin-bottom:1rem;"></div>
+                    <h3 style="font-size:1.1rem;font-weight:800;">Your Project Here?</h3>
+                    <p style="color:var(--text-secondary);font-size:0.85rem;margin:0.6rem 0 1.5rem;">Let's build
+                        something remarkable together</p>
+                    <a href="contact.html" class="btn btn-primary" style="font-size:0.85rem;padding:10px 22px;">Start
+                        Now →</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="cta-section reveal">
+        <h2>Have a Project in <span
+                style="background:var(--accent-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Mind?</span>
+        </h2>
+        <p>Let's turn your ideas into the next success story in our portfolio.</p>
+        <a href="contact.html" class="btn btn-primary">Discuss Your Project →</a>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="nav-logo" style="font-size:1.6rem;">Tec<span>Stryde</span></div>
+                <p>Building websites that perform, convert, and grow your business.</p>
+                <div class="footer-socials"><a href="#">X</a><a href="#">Ig</a><a href="#">In</a><a href="#">Gh</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="works.html">Our Work</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="services.html">Web Design</a></li>
+                    <li><a href="services.html">Development</a></li>
+                    <li><a href="services.html">E-Commerce</a></li>
+                    <li><a href="services.html">SEO</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="contact.html">Get in Touch</a></li>
+                    <li><a href="reviews.html">Testimonials</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom"><span>© 2025 <span>TecStryde</span>. All rights reserved.</span></div>
+    </footer>
+    <script src="../js/main.js"></script>
+    <script>
+        // Filter tab functionality for works page
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const cat = btn.dataset.cat;
+                document.querySelectorAll('#works-grid [data-cat]').forEach(item => {
+                    item.style.display = (cat === 'all' || item.dataset.cat === cat) ? '' : 'none';
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

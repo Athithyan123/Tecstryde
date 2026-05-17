@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="TecStryde Pricing – Transparent, affordable web design and development packages." />
+    <title>Pricing | Tecstryde</title>
+    <link rel="stylesheet" href="../assets/css/global.css" />
+    <link rel="icon" href="../images/logo.jpeg" />
+    <style>
+        .pricing-hero {
+            min-height: 45vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .plan-card {
+            padding: 2.8rem 2.2rem;
+            position: relative;
+            border-radius: 24px;
+            transition: all 0.4s;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .plan-popular {
+            position: absolute;
+            top: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-grad);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 5px 20px;
+            border-radius: 0 0 12px 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .plan-name {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-price {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1;
+            margin: 0.8rem 0;
+        }
+
+        .plan-price sub {
+            font-size: 1.2rem;
+            font-weight: 600;
+            vertical-align: super;
+            margin-right: 2px;
+        }
+
+        .plan-price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        .plan-desc {
+            color: var(--text-secondary);
+            font-size: 0.87rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        .plan-features {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .plan-feat {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .plan-feat::before {
+            content: '✓';
+            color: var(--accent-blue);
+            font-weight: 800;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .plan-feat.miss {
+            color: var(--text-muted);
+        }
+
+        .plan-feat.miss::before {
+            content: '✗';
+            color: var(--text-muted);
+        }
+
+        .plan-btn {
+            width: 100%;
+            text-align: center;
+            justify-content: center;
+        }
+
+        .plan-popular-ring {
+            border: 1.5px solid var(--accent-blue) !important;
+            background: linear-gradient(135deg, rgba(255, 102, 0, 0.06), rgba(17, 17, 17, 0.06)) !important;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .faq-q {
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background 0.3s;
+        }
+
+        .faq-q:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .faq-toggle {
+            font-size: 1.3rem;
+            color: var(--accent-blue);
+            transition: transform 0.3s;
+            line-height: 1;
+        }
+
+        .faq-a {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s;
+        }
+
+        .faq-a.open {
+            max-height: 200px;
+            padding-bottom: 1.2rem;
+        }
+
+        .faq-a p {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            line-height: 1.7;
+            padding: 0 1.5rem;
+        }
+
+        .faq-item.open .faq-toggle {
+            transform: rotate(45deg);
+        }
+
+        @media(max-width:1024px) {
+            .pricing-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width:768px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="loader">
+        <div class="loader-logo">Tec<span>Stryde</span></div>
+        <div class="loader-bar">
+            <div class="loader-bar-fill"></div>
+        </div>
+    </div>
+
+    <button id="back-top">↑</button>
+    <div id="overlay"></div>
+
+    <nav id="navbar">
+        <a href="../index.html" class="nav-logo"><img src="../images/logo.jpeg" alt="Tecstryde" />Tec<span>Stryde</span></a>
+        <div class="nav-links">
+            <a href="../index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a>
+            <a href="works.html">Works</a><a href="reviews.html">Reviews</a><a href="pricing.html" class="active">Pricing</a>
+            <a href="blog.html">Blog</a><a href="contact.html" class="nav-cta">Contact Us</a>
+        </div>
+        <div class="nav-hamburger"><span></span><span></span><span></span></div>
+    </nav>
+    <nav id="mobile-nav">
+        <a href="../index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a>
+        <a href="works.html">Works</a><a href="reviews.html">Reviews</a><a href="pricing.html">Pricing</a>
+        <a href="blog.html">Blog</a><a href="contact.html">Contact Us</a>
+    </nav>
+
+    <section class="pricing-hero">
+        <div class="glow-orb orb-blue"
+            style="width:400px;height:400px;top:-15%;right:5%;opacity:0.13;position:absolute;"></div>
+        <div class="section-tag reveal">Pricing Plans</div>
+        <h1 class="section-title reveal" style="font-size:clamp(2.5rem,5vw,4rem);max-width:680px;margin-top:0.5rem;">
+            Transparent Pricing,<br /><span>No Surprises</span></h1>
+        <p class="section-sub reveal">Every plan includes a dedicated project manager, revision rounds, and post-launch
+            support. No hidden fees, ever.</p>
+    </section>
+
+    <section>
+        <div class="pricing-grid" data-stagger>
+            <!-- Starter -->
+            <div class="glass-card plan-card" data-tilt>
+                <div class="plan-name">Starter</div>
+                <div class="plan-price"><sub>₹</sub>14,999<span>/project</span></div>
+                <div class="plan-desc">Perfect for startups and individuals who need a professional online presence
+                    fast.</div>
+                <div class="plan-features">
+                    <div class="plan-feat">Up to 5 pages</div>
+                    <div class="plan-feat">Mobile responsive design</div>
+                    <div class="plan-feat">Basic animations & transitions</div>
+                    <div class="plan-feat">Contact form integration</div>
+                    <div class="plan-feat">Basic SEO setup</div>
+                    <div class="plan-feat">2 rounds of revisions</div>
+                    <div class="plan-feat">Delivery in 7–10 days</div>
+                    <div class="plan-feat miss">Custom 3D animations</div>
+                    <div class="plan-feat miss">E-commerce features</div>
+                </div>
+                <a href="contact.html" class="btn btn-outline plan-btn">Get Started →</a>
+            </div>
+
+            <!-- Pro (Popular) -->
+            <div class="glass-card plan-card plan-popular-ring" data-tilt style="padding-top:3.5rem;">
+                <div class="plan-popular">Most Popular</div>
+                <div class="plan-name" style="color:var(--accent-blue);">Professional</div>
+                <div class="plan-price"
+                    style="background:var(--accent-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
+                    <sub>₹</sub>34,999<span style="-webkit-text-fill-color:var(--text-muted);">/project</span></div>
+                <div class="plan-desc">For established businesses ready to make a serious impact with a premium digital
+                    experience.</div>
+                <div class="plan-features">
+                    <div class="plan-feat">Up to 10 pages</div>
+                    <div class="plan-feat">Advanced UI/UX design</div>
+                    <div class="plan-feat">Parallax & scroll animations</div>
+                    <div class="plan-feat">3D card tilt effects</div>
+                    <div class="plan-feat">Full SEO optimization</div>
+                    <div class="plan-feat">Contact form + newsletter</div>
+                    <div class="plan-feat">Google Analytics setup</div>
+                    <div class="plan-feat">4 rounds of revisions</div>
+                    <div class="plan-feat">Delivery in 14–21 days</div>
+                    <div class="plan-feat">1 month post-launch support</div>
+                </div>
+                <a href="contact.html" class="btn btn-primary plan-btn">Get Started →</a>
+            </div>
+
+            <!-- Enterprise -->
+            <div class="glass-card plan-card" data-tilt>
+                <div class="plan-name">Enterprise</div>
+                <div class="plan-price"><sub>₹</sub>75,000<span>+/project</span></div>
+                <div class="plan-desc">For brands that demand the absolute best — custom, immersive, industry-defining
+                    web experiences.</div>
+                <div class="plan-features">
+                    <div class="plan-feat">Unlimited pages</div>
+                    <div class="plan-feat">React / Next.js development</div>
+                    <div class="plan-feat">WebGL / Three.js 3D animations</div>
+                    <div class="plan-feat">GSAP premium animations</div>
+                    <div class="plan-feat">E-commerce integration</div>
+                    <div class="plan-feat">CMS integration</div>
+                    <div class="plan-feat">Advanced SEO & performance</div>
+                    <div class="plan-feat">Unlimited revisions</div>
+                    <div class="plan-feat">Priority delivery</div>
+                    <div class="plan-feat">3 months post-launch support</div>
+                </div>
+                <a href="contact.html" class="btn btn-outline plan-btn">Get Custom Quote →</a>
+            </div>
+        </div>
+
+        <p style="text-align:center;color:var(--text-muted);font-size:0.82rem;margin-top:2rem;"> All prices are listed
+            in INR. International pricing available. <a href="contact.html" style="color:var(--accent-blue);">Contact
+                us</a> for custom requirements.</p>
+    </section>
+
+    <!-- ADD-ONS -->
+    <section style="background:var(--bg-secondary);">
+        <div class="section-header center reveal">
+            <div class="section-tag">Add-Ons</div>
+            <h2 class="section-title">Supercharge Your <span>Website</span></h2>
+        </div>
+        <div class="grid-3" data-stagger>
+            <div class="glass-card" style="padding:1.5rem 2rem;" data-tilt>
+                <div style="margin-bottom:0.8rem;"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-blue)"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
+                <h4 style="font-weight:700;">Advanced SEO Package</h4>
+                <p style="color:var(--text-secondary);font-size:0.85rem;margin:0.4rem 0 0.8rem;">Keyword research,
+                    on-page SEO, backlink audit, and monthly ranking reports.</p>
+                <div style="font-weight:800;color:var(--accent-blue);">₹8,999/month</div>
+            </div>
+            <div class="glass-card" style="padding:1.5rem 2rem;" data-tilt>
+                <div style="margin-bottom:0.8rem;"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-blue)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+                <h4 style="font-weight:700;">Monthly Maintenance</h4>
+                <p style="color:var(--text-secondary);font-size:0.85rem;margin:0.4rem 0 0.8rem;">Updates, security
+                    patches, backups, and priority support every month.</p>
+                <div style="font-weight:800;color:var(--accent-blue);">₹5,999/month</div>
+            </div>
+            <div class="glass-card" style="padding:1.5rem 2rem;" data-tilt>
+                <div style="margin-bottom:0.8rem;"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-blue)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div>
+                <h4 style="font-weight:700;">3D Animation Upgrade</h4>
+                <p style="color:var(--text-secondary);font-size:0.85rem;margin:0.4rem 0 0.8rem;">Add immersive Three.js
+                    or GSAP animations to any existing package.</p>
+                <div style="font-weight:800;color:var(--accent-blue);">₹12,999 one-time</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+        <div class="section-header center reveal">
+            <div class="section-tag">FAQ</div>
+            <h2 class="section-title">Common <span>Questions</span></h2>
+        </div>
+        <div class="faq-list">
+            <div class="glass-card faq-item">
+                <div class="faq-q">How long does a typical website take to build? <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-a">
+                    <p>Starter websites take 7–10 days, Professional projects take 14–21 days, and Enterprise projects
+                        vary based on scope — typically 3–6 weeks. We always keep you updated throughout the process.
+                    </p>
+                </div>
+            </div>
+            <div class="glass-card faq-item">
+                <div class="faq-q">Do you require a deposit upfront? <span class="faq-toggle">+</span></div>
+                <div class="faq-a">
+                    <p>Yes, we require a 50% deposit to begin work, with the remaining 50% due upon project completion
+                        before the final handoff. This protects both parties.</p>
+                </div>
+            </div>
+            <div class="glass-card faq-item">
+                <div class="faq-q">Do you provide website hosting? <span class="faq-toggle">+</span></div>
+                <div class="faq-a">
+                    <p>We don't host websites directly, but we help you set up hosting on platforms like Vercel,
+                        Netlify, or your own server for free. We can also recommend reliable hosting providers for your
+                        needs.</p>
+                </div>
+            </div>
+            <div class="glass-card faq-item">
+                <div class="faq-q">Can I update the website myself after it's built? <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-a">
+                    <p>Absolutely! We can integrate a CMS (like Contentful or Sanity) that allows you to easily update
+                        content without any coding knowledge. This can be added to any plan.</p>
+                </div>
+            </div>
+            <div class="glass-card faq-item">
+                <div class="faq-q">What if I need something not listed in the plans? <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-a">
+                    <p>We love custom projects! Contact us with your requirements and we'll put together a tailored
+                        proposal specifically for your needs and budget.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cta-section reveal">
+        <h2>Not Sure Which Plan <span
+                style="background:var(--accent-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Is
+                Right?</span></h2>
+        <p>Book a free 30-minute consultation and we'll recommend the perfect solution for your business.</p>
+        <a href="contact.html" class="btn btn-primary">Book Free Consultation →</a>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="nav-logo" style="font-size:1.6rem;">Tec<span>Stryde</span></div>
+                <p>Building websites that perform, convert, and grow your business.</p>
+                <div class="footer-socials"><a href="#">X</a><a href="#">Ig</a><a href="#">In</a><a href="#">Gh</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="works.html">Our Work</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="services.html">Web Design</a></li>
+                    <li><a href="services.html">Development</a></li>
+                    <li><a href="services.html">E-Commerce</a></li>
+                    <li><a href="services.html">SEO</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="contact.html">Get in Touch</a></li>
+                    <li><a href="reviews.html">Testimonials</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom"><span>© 2025 <span>TecStryde</span>. All rights reserved.</span></div>
+    </footer>
+    <script src="../js/main.js"></script>
+    <script>
+        // FAQ accordion
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.querySelector('.faq-q').addEventListener('click', () => {
+                const isOpen = item.classList.contains('open');
+                document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-a').classList.remove('open'); });
+                if (!isOpen) { item.classList.add('open'); item.querySelector('.faq-a').classList.add('open'); }
+            });
+        });
+    </script>
+</body>
+
+</html>
